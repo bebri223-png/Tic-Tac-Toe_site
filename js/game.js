@@ -60,6 +60,7 @@ export class TicTacToe{
  updateTurn(){
   $('turn-label').textContent=`ХОД ${this.turn}`;$('player-x').classList.toggle('active-player',this.turn==='X');$('player-o').classList.toggle('active-player',this.turn==='O');
   $('undo').disabled=!this.moves.length||this.finished;
+  document.querySelectorAll('.cell').forEach((cell,i)=>{cell.disabled=this.finished||Boolean(this.board[i])||this.isComputerTurn();});
  }
  renderStats(){
   $('wins').textContent=this.state.stats.wins;$('losses').textContent=this.state.stats.losses;$('draws').textContent=this.state.stats.draws;
